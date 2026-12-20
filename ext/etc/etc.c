@@ -1251,7 +1251,7 @@ Init_etc(void)
     /*
      * Passwd is a placeholder Struct for user database on Unix systems.
      *
-     * === The struct contains the following members
+     * == The struct contains the following members
      *
      * name::
      *	    contains the short login name of the user as a String.
@@ -1269,7 +1269,7 @@ Init_etc(void)
      * shell::
      *	    contains the path to the login shell of the user as a String.
      *
-     * === The following members below are system-dependent
+     * == The following members below are system-dependent
      *
      * gecos::
      *     contains a longer String description of the user, such as
@@ -1304,7 +1304,7 @@ Init_etc(void)
     /*
      * Group is a placeholder Struct for user group database on Unix systems.
      *
-     * === The struct contains the following members
+     * == The struct contains the following members
      *
      * name::
      *	    contains the name of the group as a String.
