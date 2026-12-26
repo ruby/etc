@@ -267,7 +267,7 @@ etc_getpwnam(VALUE obj, VALUE nam)
     const char *p = StringValueCStr(nam);
 
     pwd = getpwnam(p);
-    if (pwd == 0) rb_raise(rb_eArgError, "can't find user for %"PRIsVALUE, nam);
+    if (pwd == 0) rb_raise(rb_eArgError, "can't find user for %+"PRIsVALUE, nam);
     return setup_passwd(pwd);
 #else
     return Qnil;
@@ -521,7 +521,7 @@ etc_getgrnam(VALUE obj, VALUE nam)
     const char *p = StringValueCStr(nam);
 
     grp = getgrnam(p);
-    if (grp == 0) rb_raise(rb_eArgError, "can't find group for %"PRIsVALUE, nam);
+    if (grp == 0) rb_raise(rb_eArgError, "can't find group for %+"PRIsVALUE, nam);
     return setup_group(grp);
 #else
     return Qnil;
