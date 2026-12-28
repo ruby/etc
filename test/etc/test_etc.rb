@@ -56,6 +56,13 @@ class TestEtc < Test::Unit::TestCase
     end
   end unless RUBY_PLATFORM.include?("android")
 
+  def test_getpwnam_unknown_name_message
+    omit "no passwd database" unless Etc.getpwuid
+    name = "no such user\n\e[2J"
+    e = assert_raise(ArgumentError) { Etc.getpwnam(name) }
+    assert_equal("can't find user for #{name.inspect}", e.message)
+  end
+
   def test_passwd_with_low_level_api
     a = []
     Etc.passwd {|s| a << s }
@@ -104,6 +111,13 @@ class TestEtc < Test::Unit::TestCase
     groups.each_pair do |n, s|
       assert_include(s, Etc.getgrnam(n).gid)
     end
+  end
+
+  def test_getgrnam_unknown_name_message
+    omit "no group database" unless Etc.getgrgid
+    name = "no such group\n\e[2J"
+    e = assert_raise(ArgumentError) { Etc.getgrnam(name) }
+    assert_equal("can't find group for #{name.inspect}", e.message)
   end
 
   def test_group_with_low_level_api
